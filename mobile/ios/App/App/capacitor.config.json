@@ -1,0 +1,11 @@
+{
+	"appId": "games.minikrisi.basketball",
+	"appName": "Mini Greek Basketball",
+	"webDir": "www",
+	"plugins": {
+		"CapacitorHttp": {
+			"enabled": true
+		}
+	},
+	"packageClassList": []
+}

@@ -1,0 +1,5 @@
+const fs=require('node:fs');const read=p=>fs.readFileSync(p,'utf8');
+const engine=read('engine.js'),shared=[read('economy.js'),read('accounts.js')].join('\n')+'\n'+read('catalogue.js')+'\n'+read('billing.js')+'\n'+read('social.js')+'\n'+read('match.js');const page=read('screen.html').replace('/*SCRIPTS*/',[engine,read('catalogue.js'),read('economy.js'),read('account-ui.js'),read('shop.js'),read('art.js'),read('quests.js'),read('client.js'),read('friends-ui.js'),'initAccounts();initializeShop();'].join('\n'));
+fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('dist/.openai',{recursive:true});
+fs.writeFileSync('game.html',page);fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
+fs.writeFileSync('dist/server/index.js',engine+'\n'+shared+'\nconst page='+JSON.stringify(page)+';\nexport default {async fetch(req,env){if(new URL(req.url).pathname==="/")return new Response(page,{headers:{"Content-Type":"text/html; charset=utf-8"}});if(new URL(req.url).pathname==="/account")return accountApi(req,env.BUCKET);if(new URL(req.url).pathname==="/shop")return billing(req,env.BUCKET,env);return match(req,env.BUCKET)}}');

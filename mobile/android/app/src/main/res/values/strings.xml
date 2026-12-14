@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mini Greek Basketball</string>
+    <string name="title_activity_main">Mini Greek Basketball</string>
+    <string name="package_name">games.minikrisi.basketball</string>
+    <string name="custom_url_scheme">games.minikrisi.basketball</string>
+</resources>

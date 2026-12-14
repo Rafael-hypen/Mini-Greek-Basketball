@@ -1,0 +1,1 @@
+window.MATCH_SERVER = "";
